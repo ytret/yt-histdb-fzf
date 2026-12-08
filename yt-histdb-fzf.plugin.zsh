@@ -48,7 +48,8 @@ if (( ${+functions[_histdb_query]} && ${+commands[sqlite3]} && ${+commands[fzf]}
     ret=$?
 
     if (( ret == 0 )) && [[ -n "$selected" ]]; then
-      BUFFER="${selected//$'\x01'/$'\n'}"
+      local newline=$'\n'
+      BUFFER="${selected//$'\x01'/$newline}"
       CURSOR=${#BUFFER}
     fi
 

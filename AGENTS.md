@@ -38,8 +38,9 @@ LIMIT 50000
   "everything, newest first" (`histdb_fish_like` scoring is for suggestions).
 - **No host/dir filter** — searches the entire DB.
 - **`char(10) → char(1)` read-side only** — embedded newlines would split one
-  command into two fzf records. Reversed on accept with
-  `BUFFER="${selected//$'\x01'/$'\n'}"`. **DB is never modified.**
+  command into two fzf records. On accept, replace the marker with a variable
+  set to `$'\n'`. Inside the double-quoted substitution, a literal `$'\n'`
+  in the replacement is inserted as text. **DB is never modified.**
 
 histdb drops `ls`, `cd`, `top`, `htop`, `histdb`, and space-prefixed commands
 at insert time (`_BORING_COMMANDS` in `sqlite-history.zsh`), so they are not
